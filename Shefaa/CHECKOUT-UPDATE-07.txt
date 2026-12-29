@@ -1,0 +1,12 @@
+Shefaa Checkout Update 07
+
+This update refines the checkout implementation:
+- Searchable governorate and dependent city/center dropdowns, with keyboard support and a transient rounded scrollbar.
+- Editable cart quantities and item removal within checkout.
+- Expand/collapse address field (manual resize disabled).
+- Explicit payment-method selection for cash on delivery, e-wallets, and InstaPay.
+
+Important payment note:
+E-wallet and InstaPay choices are recorded as payment method selections in the existing create_order RPC call. This is not an automatic payment gateway and does not verify a transfer. Add the pharmacy's official receiving wallet number / InstaPay address and integrate a supported payment provider before collecting online payments. Do not ask customers to transfer to unverified details.
+
+No Supabase schema or live deployment was changed in this archive.

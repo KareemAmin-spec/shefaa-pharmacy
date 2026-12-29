@@ -1,27 +1,37 @@
-# Shefaa - Supabase setup files
+# Shefaa Pharmacy — Local development
 
-These files connect the Shefaa demo frontend to the Supabase project and document the starter schema.
+## التشغيل
+1. فك ضغط المشروع.
+2. افتح مجلد `Shefaa-Professional` في VS Code.
+3. شغّل `index.html` باستخدام Live Server.
+4. الموقع لا يتم نشره تلقائيًا.
 
-## Project
-- Project: Shefaa-Pharmacy
-- Region: Frankfurt (EU Central)
-- API URL: https://vpzgpoenkxiodlfjuonh.supabase.co
+## الصفحات
+- `index.html` الرئيسية
+- `shop.html` المتجر والبحث والتصفية
+- `product.html?id=UUID` تفاصيل المنتج
+- `cart.html` السلة
+- `checkout.html` إتمام الطلب
+- `login.html` تسجيل الدخول
+- `signup.html` إنشاء حساب
+- `account.html` حساب العميل
+- `orders.html` طلبات العميل
+- `order.html?id=UUID` تفاصيل الطلب
+- `favorites.html` المفضلة
+- `admin.html` لوحة الإدارة للموظفين المعتمدين
 
-## Add the config
-Copy `assets/js/config.js` into the matching folder in the Shefaa frontend.
-Load it before your application script, for example:
-```html
-<script src="assets/js/config.js"></script>
-<script src="assets/js/app.js"></script>
-```
+## Supabase
+- المشروع المتصل: `vpzgpoenkxiodlfjuonh`
+- إعداد الاتصال في `assets/js/config.js`.
+- يحتوي الملف على Publishable key فقط، وليس Secret أو service_role.
+- الأمان يعتمد على RLS وسياسات الموظفين الموجودة في قاعدة البيانات.
+- إنشاء الطلب يستخدم `create_order` للتحقق من السعر والمخزون في قاعدة البيانات.
+- لوحة الإدارة تستخدم سياسات RLS الموجودة لتعديل المنتجات والأقسام والمخزون وحالات الطلبات والكوبونات.
+- صلاحية الموظف لا تُمنح من واجهة التسجيل. يجب تعيين الدور من المسار الإداري الآمن في قاعدة البيانات.
 
-## Security
-- The included key is a Supabase publishable key and is intended for browser use.
-- Never expose a secret key or `service_role` key in frontend files.
-- RLS is enabled on every table in this starter schema.
-- The database currently contains no customer data or demo product records.
-
-## Scope
-This is a learning/demo setup. It includes a public sample catalogue, profiles, favourites, and banners.
-It does not implement medicine ordering, prescription processing, dispensing, payment, or delivery.
-Do not use it for real pharmacy operations or real customer/medical information.
+## ملاحظات تشغيل وإدارة
+- لوحة الإدارة مخصصة للحسابات التي تمتلك صلاحية الموظف المعتمدة في قاعدة البيانات.
+- الدفع الإلكتروني بالبطاقات والمحافظ يحتاج إلى ربط بوابة دفع؛ المتاح حاليًا هو الدفع عند الاستلام.
+- حقول المحافظة والمدينة في نموذج العنوان نصية في الإصدار الحالي.
+- عند إضافة منتج أو تعديله، تُحفظ بيانات المنتج والمخزون وحد إعادة الطلب من نافذة الإدارة المنبثقة.
+- راجع بيانات المنتجات الفعلية والأسعار والكميات قبل إتاحتها للعملاء.
