@@ -80,7 +80,7 @@ function headerInit(){
   ["/account","حسابي","My account","fa-user"],
   ["/cart","سلة المشتريات","Shopping cart","fa-bag-shopping"]
  ];
- const current=location.pathname.replace(/\\/+$/,"")||"/";
+ const current=location.pathname.replace(/\/+$/,"")||"/";
  nav.classList.add("site-drawer");
  nav.setAttribute("aria-label",txt("القائمة الرئيسية","Main navigation"));
  nav.innerHTML=`<div class="drawer-head"><span class="drawer-brand"><span class="drawer-brand-icon"><i class="fa-solid fa-staff-snake"></i></span><span><b>SHEFAA</b><small>${admin?txt("مساحة الإدارة","Admin workspace"):txt("الصحة والعناية","Health & care")}</small></span></span></div><div class="drawer-links">${links.map(([href,ar,en,ico])=>`<a href="${href}" class="${current===href?"active":""}"><i class="fa-solid ${ico}"></i><span>${txt(ar,en)}</span>${current===href?'<i class="fa-solid fa-chevron-left drawer-current"></i>':""}</a>`).join("")}</div><div class="drawer-foot"><i class="fa-solid fa-shield-heart"></i><span>${txt("شفاء.. عناية تثق بها","Shefaa · Care you can trust")}</span></div>`;
