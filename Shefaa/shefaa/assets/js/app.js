@@ -44,7 +44,7 @@ function initMobileBottomNav(){
  if(document.body.dataset.page==="admin"||document.getElementById("mobileBottomNav"))return;
  const page=document.body.dataset.page||"home";
  const activePage=({product:"shop",order:"orders",login:"account",signup:"account"})[page]||page;
- const items=[["index.html","home","الرئيسية","Home","fa-house"],["categories.html","categories","الأقسام","Categories","fa-layer-group"],["shop.html","shop","المتجر","Shop","fa-store"],["favorites.html","favorites","المفضلة","Favorites","fa-heart"],["cart.html","cart","السلة","Cart","fa-bag-shopping"]];
+ const items=[["/","home","الرئيسية","Home","fa-house"],["/categories","categories","الأقسام","Categories","fa-layer-group"],["/shop","shop","المتجر","Shop","fa-store"],["/favorites","favorites","المفضلة","Favorites","fa-heart"],["/cart","cart","السلة","Cart","fa-bag-shopping"]];
  const bar=document.createElement("nav");bar.id="mobileBottomNav";bar.className="mobile-bottom-nav";bar.setAttribute("aria-label",txt("التنقل السريع","Quick navigation"));
  bar.innerHTML=items.map(([href,key,ar,en,ico])=>`<a href="${href}" class="mobile-bottom-link${activePage===key?" active":""}"${activePage===key?' aria-current="page"':""}><span class="mobile-bottom-icon"><i class="fa-solid ${ico}" aria-hidden="true"></i>${key==="cart"?'<b class="mobile-cart-count" id="mobileCartCount">0</b>':""}</span><span>${txt(ar,en)}</span></a>`).join("");
  // Mount the dock at the document root so no page/footer/layout container can push it to the end of the document.
@@ -72,15 +72,15 @@ function headerInit(){
   ["favorites.html","المفضلة","Favorites","fa-heart"],
   ["account.html","حسابي","My account","fa-user"]
  ]:[
-  ["index.html","الرئيسية","Home","fa-house"],
-  ["shop.html","المتجر","Shop","fa-store"],
-  ["categories.html","الأقسام","Categories","fa-layer-group"],
-  ["favorites.html","المفضلة","Favorites","fa-heart"],
-  ["orders.html","طلباتي","My orders","fa-receipt"],
-  ["account.html","حسابي","My account","fa-user"],
-  ["cart.html","سلة المشتريات","Shopping cart","fa-bag-shopping"]
+  ["/","الرئيسية","Home","fa-house"],
+  ["/shop","المتجر","Shop","fa-store"],
+  ["/categories","الأقسام","Categories","fa-layer-group"],
+  ["/favorites","المفضلة","Favorites","fa-heart"],
+  ["/orders","طلباتي","My orders","fa-receipt"],
+  ["/account","حسابي","My account","fa-user"],
+  ["/cart","سلة المشتريات","Shopping cart","fa-bag-shopping"]
  ];
- const current=location.pathname.split("/").pop()||"index.html";
+ const current=location.pathname.replace(/\\/+$/,"")||"/";
  nav.classList.add("site-drawer");
  nav.setAttribute("aria-label",txt("القائمة الرئيسية","Main navigation"));
  nav.innerHTML=`<div class="drawer-head"><span class="drawer-brand"><span class="drawer-brand-icon"><i class="fa-solid fa-staff-snake"></i></span><span><b>SHEFAA</b><small>${admin?txt("مساحة الإدارة","Admin workspace"):txt("الصحة والعناية","Health & care")}</small></span></span></div><div class="drawer-links">${links.map(([href,ar,en,ico])=>`<a href="${href}" class="${current===href?"active":""}"><i class="fa-solid ${ico}"></i><span>${txt(ar,en)}</span>${current===href?'<i class="fa-solid fa-chevron-left drawer-current"></i>':""}</a>`).join("")}</div><div class="drawer-foot"><i class="fa-solid fa-shield-heart"></i><span>${txt("شفاء.. عناية تثق بها","Shefaa · Care you can trust")}</span></div>`;
